@@ -57,9 +57,9 @@ Python 3.12, FastAPI, SQLAlchemy, SQLite, JWT (PyJWT), passlib/bcrypt, pytest.
 
 Проверить:
 
-    ```
-    pytest --cov=app
-    ```
+```
+pytest --cov=app
+```
 
 ## Структура проекта
 
