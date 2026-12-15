@@ -1,3 +1,9 @@
+from datetime import datetime, timedelta
+
+from app.models import Subscription
+from conftest import TestingSessionLocal
+
+
 def test_get_subscription_without_any(client, user_headers):
     r = client.get("/api/subscription", headers=user_headers)
     assert r.status_code == 404
@@ -80,3 +86,39 @@ def test_buy_subscription_invalid_plan(client, user_headers):
         headers=user_headers,
     )
     assert r.status_code == 422
+
+
+def test_catalog_with_expired_subscription(client, user_headers):
+    """Просроченная подписка не должна давать доступ к каталогу."""
+    # Сначала оформляем подписку
+    client.post("/api/subscription", headers=user_headers)
+
+    # Делаем срок действия подписки истёкшим
+    db = TestingSessionLocal()
+    try:
+        sub = db.query(Subscription).order_by(Subscription.id.desc()).first()
+        assert sub is not None
+
+        sub.expires_at = datetime.now() - timedelta(days=1)
+        db.commit()
+        subscription_id = sub.id
+    finally:
+        db.close()
+
+    # Проверяем, что доступ к каталогу запрещён
+    r = client.get("/api/subscription/catalog", headers=user_headers)
+
+    assert r.status_code == 403
+    assert r.json()["detail"] == "Подписка истекла"
+
+    # Проверяем, что подписка автоматически деактивирована
+    db = TestingSessionLocal()
+    try:
+        sub = db.query(Subscription).filter(
+            Subscription.id == subscription_id
+        ).first()
+
+        assert sub is not None
+        assert sub.is_active is False
+    finally:
+        db.close()
