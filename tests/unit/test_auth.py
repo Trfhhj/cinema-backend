@@ -60,3 +60,59 @@ def test_me_without_token(client):
 def test_me_with_invalid_token(client):
     r = client.get("/api/auth/me", headers={"Authorization": "Bearer fake.token.value"})
     assert r.status_code == 401
+
+
+
+def test_register_normalizes_email_case(client, user_credentials):
+    """Email при регистрации приводится к нижнему регистру."""
+    credentials = user_credentials.copy()
+    credentials["email"] = "User@Example.COM"
+
+    r = client.post("/api/auth/register", json=credentials)
+
+    assert r.status_code == 201
+    assert r.json()["email"] == "user@example.com"
+
+
+def test_register_normalizes_email_spaces(client, user_credentials):
+    """Пробелы вокруг email при регистрации удаляются."""
+    credentials = user_credentials.copy()
+    original_email = credentials["email"]
+    credentials["email"] = f"  {original_email}  "
+
+    r = client.post("/api/auth/register", json=credentials)
+
+    assert r.status_code == 201
+    assert r.json()["email"] == original_email.lower()
+
+
+def test_register_duplicate_email_different_case(client, user_credentials):
+    """Нельзя зарегистрировать один email с разным регистром."""
+    credentials = user_credentials.copy()
+    credentials["email"] = credentials["email"].upper()
+
+    first_response = client.post("/api/auth/register", json=credentials)
+    assert first_response.status_code == 201
+
+    credentials["email"] = credentials["email"].lower()
+    second_response = client.post("/api/auth/register", json=credentials)
+
+    assert second_response.status_code == 400
+
+
+def test_login_normalizes_email(client, user_credentials):
+    """Вход работает с email в другом регистре и с пробелами."""
+    client.post("/api/auth/register", json=user_credentials)
+
+    email = f"  {user_credentials['email'].upper()}  "
+
+    r = client.post(
+        "/api/auth/login",
+        json={
+            "email": email,
+            "password": user_credentials["password"]
+        },
+    )
+
+    assert r.status_code == 200
+    assert r.json()["access_token"]
