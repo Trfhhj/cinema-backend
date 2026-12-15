@@ -49,6 +49,8 @@ class License(Base):
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     movie_id = Column(Integer, ForeignKey("movies.id"), nullable=False)
+    price = Column(Float, nullable=False)
+    currency = Column(String(3), nullable=False)
     purchased_at = Column(DateTime(timezone=True), server_default=func.now())
 
 class Rating(Base):
