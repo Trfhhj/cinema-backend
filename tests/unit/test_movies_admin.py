@@ -1,3 +1,6 @@
+from app.models import Movie
+from conftest import TestingSessionLocal
+
 def test_movies_list_public(client):
     r = client.get("/api/movies")
     assert r.status_code == 200
@@ -79,3 +82,29 @@ def test_admin_delete_movie(client, movie_factory, admin_headers):
     assert r.status_code == 204
     r = client.get(f"/api/movies/{movie_id}")
     assert r.status_code == 404
+
+
+def test_search_does_not_return_video_url(client, movie_factory):
+    """Поиск фильмов не должен раскрывать ссылку на видео."""
+    movie_id = movie_factory(title="Защищённый фильм")
+
+    # Заполняем ссылку на видео в базе данных
+    db = TestingSessionLocal()
+    try:
+        movie = db.query(Movie).filter(Movie.id == movie_id).first()
+        assert movie is not None
+
+        movie.video_url = "https://example.com/protected-video.mp4"
+        db.commit()
+    finally:
+        db.close()
+
+    # Выполняем публичный поиск
+    r = client.get(
+        "/api/movies/search",
+        params={"query": "Защищённый фильм"}
+    )
+
+    assert r.status_code == 200
+    assert len(r.json()) == 1
+    assert "video_url" not in r.json()[0]

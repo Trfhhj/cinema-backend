@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -9,7 +10,7 @@ from app.auth import get_current_admin
 router = APIRouter(tags=["Фильмы"])
 
 
-#  ПУБЛИЧНЫЕ ЭНДПОИНТЫ 
+# ПУБЛИЧНЫЕ ЭНДПОИНТЫ
 
 @router.get("/api/movies", response_model=list[MovieResponse])
 def get_all_movies(db: Session = Depends(get_db)):
@@ -18,7 +19,7 @@ def get_all_movies(db: Session = Depends(get_db)):
     return movies
 
 
-@router.get("/api/movies/search")
+@router.get("/api/movies/search", response_model=list[MovieResponse])
 def search_movies(
     query: str,
     db: Session = Depends(get_db)
@@ -50,13 +51,13 @@ def get_movie(movie_id: int, db: Session = Depends(get_db)):
     return movie
 
 
-#  АДМИНСКИЕ ЭНДПОИНТЫ (только для is_admin=True) 
+# АДМИНСКИЕ ЭНДПОИНТЫ (только для is_admin=True)
 
 @router.post("/api/admin/movies", response_model=MovieResponse, status_code=status.HTTP_201_CREATED)
 def create_movie(
     movie_data: MovieCreate,
     db: Session = Depends(get_db),
-    admin: User = Depends(get_current_admin)  # Проверка прав админа
+    admin: User = Depends(get_current_admin)
 ):
     """Добавить новый фильм (только админ)"""
     new_movie = Movie(**movie_data.model_dump())
