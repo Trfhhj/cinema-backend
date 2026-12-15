@@ -1,3 +1,8 @@
+
+from app.models import Movie
+from conftest import TestingSessionLocal
+
+
 def test_cart_empty(client, user_headers):
     r = client.get("/api/cart", headers=user_headers)
     assert r.status_code == 200
@@ -25,6 +30,29 @@ def test_add_to_cart_duplicate(client, movie_factory, user_headers):
 def test_add_unknown_movie(client, user_headers):
     r = client.post("/api/cart/add", json={"movie_id": 99999}, headers=user_headers)
     assert r.status_code == 404
+
+
+def test_add_unavailable_movie_to_cart(client, movie_factory, user_headers):
+    """Нельзя добавить в корзину фильм, недоступный для покупки."""
+    movie_id = movie_factory()
+
+    db = TestingSessionLocal()
+    try:
+        movie = db.query(Movie).filter(Movie.id == movie_id).first()
+        assert movie is not None
+        movie.is_available_for_purchase = False
+        db.commit()
+    finally:
+        db.close()
+
+    r = client.post(
+        "/api/cart/add",
+        json={"movie_id": movie_id},
+        headers=user_headers,
+    )
+
+    assert r.status_code == 400
+    assert r.json()["detail"] == "Фильм недоступен для покупки"
 
 
 def test_cart_after_add(client, movie_factory, user_headers):
@@ -84,7 +112,7 @@ def test_purchase_selected_items(client, movie_factory, user_headers):
     assert data["purchased_movie_ids"] == [movie1]
     assert data["left_in_cart"] == [movie2]
 
-    # купленный — в библиотеке, второй — всё ещё в корзине
+    # Купленный — в библиотеке, второй — всё ещё в корзине
     r = client.get("/api/library", headers=user_headers)
     assert [m["id"] for m in r.json()] == [movie1]
     r = client.get("/api/cart", headers=user_headers)

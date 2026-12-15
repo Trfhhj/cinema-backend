@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -24,14 +25,26 @@ def add_to_cart(
 ):
     """Добавить фильм в корзину"""
     movie = db.query(Movie).filter(Movie.id == item_data.movie_id).first()
+
     if not movie:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Фильм не найден")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Фильм не найден"
+        )
+
+    # Проверяем, доступен ли фильм для покупки
+    if not movie.is_available_for_purchase:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Фильм недоступен для покупки"
+        )
 
     # Нельзя добавить в корзину то, что уже куплено
     already_owned = db.query(License).filter(
         License.user_id == user.id,
         License.movie_id == item_data.movie_id
     ).first()
+
     if already_owned:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -43,6 +56,7 @@ def add_to_cart(
         CartItem.user_id == user.id,
         CartItem.movie_id == item_data.movie_id
     ).first()
+
     if already_in_cart:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -67,9 +81,14 @@ def remove_from_cart(
         CartItem.user_id == user.id,
         CartItem.movie_id == movie_id
     ).first()
+
     if not item:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Фильма нет в корзине")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Фильма нет в корзине"
+        )
 
     db.delete(item)
     db.commit()
     return None
+
