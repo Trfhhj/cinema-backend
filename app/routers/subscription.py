@@ -58,17 +58,33 @@ def buy_subscription(
             detail="Доступен только план 'monthly'"
         )
 
-    existing = db.query(Subscription).filter(
+    # Получаем все активные подписки пользователя
+    existing_subscriptions = db.query(Subscription).filter(
         Subscription.user_id == user.id,
         Subscription.is_active == True
-    ).first()
+    ).all()
 
-    if existing and existing.expires_at >= datetime.now(existing.expires_at.tzinfo):
+    has_valid_subscription = False
+
+    # Проверяем срок действия каждой подписки
+    for existing in existing_subscriptions:
+        now = datetime.now(existing.expires_at.tzinfo)
+
+        if existing.expires_at >= now:
+            has_valid_subscription = True
+        else:
+            existing.is_active = False
+
+    # Сохраняем изменения статусов истёкших подписок
+    db.commit()
+
+    if has_valid_subscription:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="У вас уже есть активная подписка"
         )
 
+    # Создаём новую подписку
     sub = Subscription(
         user_id=user.id,
         plan=plan,

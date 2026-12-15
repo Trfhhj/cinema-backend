@@ -122,3 +122,50 @@ def test_catalog_with_expired_subscription(client, user_headers):
         assert sub.is_active is False
     finally:
         db.close()
+
+
+
+def test_buy_new_subscription_deactivates_expired_one(client, user_headers):
+    """При покупке новой подписки старая истёкшая подписка деактивируется."""
+    # Оформляем первую подписку
+    first_response = client.post(
+        "/api/subscription",
+        headers=user_headers
+    )
+    assert first_response.status_code == 201
+    first_subscription_id = first_response.json()["id"]
+
+    # Делаем первую подписку истёкшей
+    db = TestingSessionLocal()
+    try:
+        old_sub = db.query(Subscription).filter(
+            Subscription.id == first_subscription_id
+        ).first()
+
+        assert old_sub is not None
+        old_sub.expires_at = datetime.now() - timedelta(days=1)
+        db.commit()
+    finally:
+        db.close()
+
+    # Покупаем новую подписку
+    second_response = client.post(
+        "/api/subscription",
+        headers=user_headers
+    )
+
+    assert second_response.status_code == 201
+    assert second_response.json()["id"] != first_subscription_id
+    assert second_response.json()["is_active"] is True
+
+    # Проверяем, что старая подписка деактивирована
+    db = TestingSessionLocal()
+    try:
+        old_sub = db.query(Subscription).filter(
+            Subscription.id == first_subscription_id
+        ).first()
+
+        assert old_sub is not None
+        assert old_sub.is_active is False
+    finally:
+        db.close()
