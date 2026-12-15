@@ -147,6 +147,27 @@ def test_buy_movie_directly(client, movie_factory, user_headers):
     r = client.get("/api/library", headers=user_headers)
     assert movie_id in [m["id"] for m in r.json()]
 
+def test_buy_unavailable_movie(client, movie_factory, user_headers):
+    """Нельзя купить фильм, недоступный для продажи."""
+    movie_id = movie_factory()
+
+    db = TestingSessionLocal()
+    try:
+        movie = db.query(Movie).filter(Movie.id == movie_id).first()
+        assert movie is not None
+        movie.is_available_for_purchase = False
+        db.commit()
+    finally:
+        db.close()
+
+    r = client.post(
+        f"/api/movies/{movie_id}/buy",
+        headers=user_headers,
+    )
+
+    assert r.status_code == 400
+    assert r.json()["detail"] == "Фильм недоступен для покупки"
+
 
 def test_buy_movie_twice(client, movie_factory, user_headers):
     """Повторная покупка того же фильма — 400"""
