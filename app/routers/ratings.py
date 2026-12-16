@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Path
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -54,17 +54,23 @@ def set_rating(
 
 
 @router.get("/movies/{movie_id}")
-def get_movie_rating(movie_id: int, db: Session = Depends(get_db)):
-    """Публичный: средний рейтинг фильма"""
+def get_movie_rating(
+    movie_id: int = Path(ge=1, le=9223372036854775807),
+    db: Session = Depends(get_db)
+):
     movie = db.query(Movie).filter(Movie.id == movie_id).first()
+
     if not movie:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Фильм не найден")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Фильм не найден"
+        )
+
     return {
         "movie_id": movie_id,
         "average_rating": movie.average_rating,
         "total_ratings": movie.total_ratings
     }
-
 
 @router.delete("/movies/{movie_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_my_rating(

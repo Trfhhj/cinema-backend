@@ -1,5 +1,5 @@
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Path
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -40,7 +40,10 @@ def search_movies(
 
 
 @router.get("/api/movies/{movie_id}", response_model=MovieResponse)
-def get_movie(movie_id: int, db: Session = Depends(get_db)):
+def get_movie(
+    movie_id: int = Path(ge=1, le=9223372036854775807),
+    db: Session = Depends(get_db)
+):
     """Получить информацию о конкретном фильме по ID"""
     movie = db.query(Movie).filter(Movie.id == movie_id).first()
     if not movie:
