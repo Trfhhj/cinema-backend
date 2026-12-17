@@ -1,3 +1,4 @@
+
 from typing import Literal
 
 from datetime import datetime
@@ -25,6 +26,12 @@ class UserResponse(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: str
+    user: UserResponse
 
 
 class MovieResponse(BaseModel):
