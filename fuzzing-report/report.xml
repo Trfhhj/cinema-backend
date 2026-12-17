@@ -1,0 +1,675 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="28" skipped="0" tests="30" time="35299.160306">
+  <testsuite name="schemathesis" hostname="Eкатерина" errors="0" failures="28" skipped="0" tests="30" time="35299.160306">
+    <testcase name="POST /api/admin/movies" time="1498.642595">
+      <failure type="failure" message="ST103">1. Test Case ID: egJHTt
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"price": 1.0, "title": "0"}' http://127.0.0.1:8001/api/admin/movies</failure>
+      <failure type="failure" message="ST103">1. Test Case ID: gpOBoe
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H '.RrAhBP'"'"'ksTh: True' -H 'Laxk: .)j#II3}rx' -H 'qm-_E: (Z' -H 'Content-Type: application/json' -d $'E��*\x08' http://127.0.0.1:8001/api/admin/movies
+
+    ⚠️  Request body contains non-printable characters. Actual value: b'E\xef\xbf\xbd\xef\xbf\xbd*\x08'</failure>
+    </testcase>
+    <testcase name="POST /api/auth/login" time="7967.030578">
+      <failure type="failure" message="ST103, ST202">1. Test Case ID: hyiSIo
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Неверный email или пароль"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"email": "0@0.example", "password": "[Filtered]"}' http://127.0.0.1:8001/api/auth/login
+
+2. Test Case ID: P8iDz2
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email.","input":"0@0.test","ctx":{"reason":"The part after the @-sign is a special-use or reserved name that cannot be used with email."}}]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"email": "0@0.test", "password": "[Filtered]"}' http://127.0.0.1:8001/api/auth/login
+
+3. Test Case ID: JfsiM9
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d $'\x00\x00\x00\x00\x00' http://127.0.0.1:8001/api/auth/login
+
+    ⚠️  Request body contains non-printable characters. Actual value: b'\x00\x00\x00\x00\x00'</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: gl1DcF
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 422
+
+[500] Internal Server Error:
+
+    `Internal Server Error`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"password": "[Filtered]", "email": "l99/@r3v.net"}' http://127.0.0.1:8001/api/auth/login</failure>
+    </testcase>
+    <testcase name="POST /api/auth/register" time="352.077358">
+      <failure type="failure" message="ST103, ST202">1. Test Case ID: qgwZnM
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email.","input":"uzfn!#`o@c9.test","ctx":{"reason":"The part after the @-sign is a special-use or reserved name that cannot be used with email."}}]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"\u00a9jz": {"\u00ce_\n\udb06\udc6bZ-": [null, {"\u00db\t+i\u00be": true, ",./;'"'"'[]\\-=&lt;&gt;?:\"{}|_+!@#$%^&amp;*()`~": -27073, "\u00ad\u0085\u00ab\ud8c0\udf61i": null}, [null]]}, "email": "uzfn!#`o@c9.test", "password": "[Filtered]"}' http://127.0.0.1:8001/api/auth/register
+
+2. Test Case ID: E8thtp
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Пользователь с таким email уже зарегистрирован"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"email": "0@0.com", "password": "[Filtered]"}' http://127.0.0.1:8001/api/auth/register
+
+3. Test Case ID: r5MXr0
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d $' ���`�\x00,w(-' http://127.0.0.1:8001/api/auth/register
+
+    ⚠️  Request body contains non-printable characters. Actual value: b' \xef\xbf\xbd\xef\xbf\xbd\xef\xbf\xbd`\xef\xbf\xbd\x00,w(-'</failure>
+      <failure type="failure" message="ST101, ST103, ST108">1. Test Case ID: PugYnH
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 201, 422
+
+[500] Internal Server Error:
+
+    `Internal Server Error`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"": {}, "\u00e1mn\u00f7\u008d": {}, "password": "[Filtered]", "email": "+%=5^'"'"'@ijt.example", "last_name": "\u00aa\ud8df\udfbf\ud95b\uddb5\ud948\uddf7"}' http://127.0.0.1:8001/api/auth/register
+
+2. Test Case ID: MQPbCW
+
+- ST108 Response violates schema
+
+    "2026-12-16T01:39:06" is not a "date-time"
+
+    Validated against the response schema for status code 201.
+
+    Schema at /properties/created_at:
+
+        {
+            "format": "date-time",
+            "type": "string",
+            "title": "Created At"
+        }
+
+    Value:
+
+        "2026-12-16T01:39:06"
+
+[201] Created:
+
+    `{"id":84,"email":"n9@0.com","first_name":null,"last_name":null,"is_admin":false,"created_at":"2026-12-16T01:39:06"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"email": "n9@0.com", "password": "[Filtered]"}' http://127.0.0.1:8001/api/auth/register</failure>
+    </testcase>
+    <testcase name="POST /api/purchase" time="895.458546">
+      <failure type="failure" message="ST103">1. Test Case ID: MkihSu
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/purchase</failure>
+    </testcase>
+    <testcase name="POST /api/subscription" time="1046.902094">
+      <failure type="failure" message="ST103">1. Test Case ID: U6brEu
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/subscription</failure>
+    </testcase>
+    <testcase name="POST /api/subscription/renew" time="895.777897">
+      <failure type="failure" message="ST103">1. Test Case ID: LLf7wJ
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/subscription/renew</failure>
+    </testcase>
+    <testcase name="GET /" time="2.794005" />
+    <testcase name="GET /api/auth/me" time="856.508459">
+      <failure type="failure" message="ST103">1. Test Case ID: kQ7Uuk
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/auth/me</failure>
+    </testcase>
+    <testcase name="GET /api/cart" time="871.043663">
+      <failure type="failure" message="ST103">1. Test Case ID: 4sO2o2
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/cart</failure>
+    </testcase>
+    <testcase name="GET /api/library" time="859.299533">
+      <failure type="failure" message="ST103">1. Test Case ID: bY2HuT
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/library</failure>
+    </testcase>
+    <testcase name="GET /api/movies" time="3.217109" />
+    <testcase name="GET /api/movies/search" time="70.760160">
+      <failure type="failure" message="ST108, ST202">1. Test Case ID: 65SbeI
+
+- ST108 Response violates schema
+
+    "Пустой поисковый запрос" is not of type "array"
+
+    Validated against the response schema for status code 422.
+
+    Schema at /components/schemas/HTTPValidationError/properties/detail:
+
+        {
+            "type": "array",
+            "items": {
+                "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail"
+        }
+
+    Value:
+
+        "\u041f\u0443\u0441\u0442\u043e\u0439 \u043f\u043e\u0438\u0441\u043a\u043e\u0...
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"detail":"Пустой поисковый запрос"}`
+
+Reproduce with:
+
+    curl -X GET 'http://127.0.0.1:8001/api/movies/search?query='</failure>
+    </testcase>
+    <testcase name="GET /api/purchase/history" time="873.469204">
+      <failure type="failure" message="ST103">1. Test Case ID: 8Vu45O
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/purchase/history</failure>
+    </testcase>
+    <testcase name="GET /api/ratings/movies/{movie_id}" time="1118.791283">
+      <failure type="failure" message="ST103">1. Test Case ID: sQVMz2
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200, 422
+
+[404] Not Found:
+
+    `{"detail":"Фильм не найден"}`
+
+Reproduce with:
+
+    curl -X GET http://127.0.0.1:8001/api/ratings/movies/1</failure>
+    </testcase>
+    <testcase name="GET /api/subscription" time="880.490066">
+      <failure type="failure" message="ST103">1. Test Case ID: zRH0G0
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/subscription</failure>
+    </testcase>
+    <testcase name="GET /api/subscription/catalog" time="903.210689">
+      <failure type="failure" message="ST103">1. Test Case ID: QsHmzB
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/subscription/catalog</failure>
+    </testcase>
+    <testcase name="GET /api/wishlist" time="880.570853">
+      <failure type="failure" message="ST103">1. Test Case ID: nfOS2n
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/wishlist</failure>
+    </testcase>
+    <testcase name="DELETE /api/subscription" time="870.776684">
+      <failure type="failure" message="ST103">1. Test Case ID: 3uHORX
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/subscription</failure>
+    </testcase>
+    <testcase name="POST /api/cart/add" time="1313.005310">
+      <failure type="failure" message="ST103">1. Test Case ID: mtW1I0
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"movie_id": 0}' http://127.0.0.1:8001/api/cart/add</failure>
+      <failure type="failure" message="ST103">1. Test Case ID: XNBNbM
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'2c��\x15' http://127.0.0.1:8001/api/cart/add
+
+    ⚠️  Request body contains non-printable characters. Actual value: b'2c\xef\xbf\xbd\xef\xbf\xbd\x15'</failure>
+    </testcase>
+    <testcase name="POST /api/purchase/items" time="1339.139405">
+      <failure type="failure" message="ST103">1. Test Case ID: cmg6fH
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"movie_ids": [0]}' http://127.0.0.1:8001/api/purchase/items</failure>
+      <failure type="failure" message="ST103">1. Test Case ID: 3TBDSE
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d 'ki��-' http://127.0.0.1:8001/api/purchase/items</failure>
+    </testcase>
+    <testcase name="POST /api/ratings" time="1328.402392">
+      <failure type="failure" message="ST103">1. Test Case ID: vfbHps
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"movie_id": 0, "rating": 1}' http://127.0.0.1:8001/api/ratings</failure>
+      <failure type="failure" message="ST103">1. Test Case ID: z5OHOQ
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'_���\x03kG' http://127.0.0.1:8001/api/ratings
+
+    ⚠️  Request body contains non-printable characters. Actual value: b'_\xef\xbf\xbd\xef\xbf\xbd\xef\xbf\xbd\x03kG'</failure>
+    </testcase>
+    <testcase name="POST /api/movies/{movie_id}/buy" time="1123.704765">
+      <failure type="failure" message="ST103">1. Test Case ID: XG3hXY
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/movies/1/buy</failure>
+    </testcase>
+    <testcase name="POST /api/wishlist" time="1098.632552">
+      <failure type="failure" message="ST103">1. Test Case ID: cofuM7
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' 'http://127.0.0.1:8001/api/wishlist?movie_id=0'</failure>
+    </testcase>
+    <testcase name="PUT /api/admin/movies/{movie_id}" time="1687.916591">
+      <failure type="failure" message="ST103">1. Test Case ID: o0f7Hv
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8001/api/admin/movies/1</failure>
+      <failure type="failure" message="ST103">1. Test Case ID: tXROqZ
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '�' http://127.0.0.1:8001/api/admin/movies/812</failure>
+    </testcase>
+    <testcase name="GET /api/library/access/{movie_id}" time="1079.019373">
+      <failure type="failure" message="ST103">1. Test Case ID: ggH2yX
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/library/access/1</failure>
+    </testcase>
+    <testcase name="GET /api/movies/{movie_id}" time="1057.715638">
+      <failure type="failure" message="ST103">1. Test Case ID: YVVlkq
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200, 422
+
+[404] Not Found:
+
+    `{"detail":"Фильм не найден"}`
+
+Reproduce with:
+
+    curl -X GET http://127.0.0.1:8001/api/movies/1</failure>
+    </testcase>
+    <testcase name="DELETE /api/admin/movies/{movie_id}" time="1104.340638">
+      <failure type="failure" message="ST103">1. Test Case ID: vkjjnM
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/admin/movies/1</failure>
+    </testcase>
+    <testcase name="DELETE /api/cart/remove/{movie_id}" time="1115.148830">
+      <failure type="failure" message="ST103">1. Test Case ID: wktig8
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/cart/remove/1</failure>
+    </testcase>
+    <testcase name="DELETE /api/ratings/movies/{movie_id}" time="1090.338549">
+      <failure type="failure" message="ST103">1. Test Case ID: yzzPvj
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/ratings/movies/1</failure>
+    </testcase>
+    <testcase name="DELETE /api/wishlist/{movie_id}" time="1114.975486">
+      <failure type="failure" message="ST103">1. Test Case ID: F56qBV
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://127.0.0.1:8001/api/wishlist/1</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
